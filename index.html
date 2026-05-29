@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地缘政治冲突对贵金属价格的影响机制研究</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        .event-btn {
+            transition: all 0.3s ease;
+        }
+        .event-btn:hover {
+            transform: translateY(-2px);
+        }
+        .metric-card {
+            transition: all 0.3s ease;
+        }
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+        .positive {
+            color: #10b981;
+        }
+        .negative {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <!-- 事件选择按钮 -->
+        <div class="flex flex-wrap justify-center gap-4 mb-8">
+            <button id="btn1" class="event-btn px-6 py-3 rounded-lg font-medium text-lg bg-gray-800 text-white border-2 border-gray-800" onclick="switchStage(1)">
+                阶段一：冲突爆发与避险脉冲
+            </button>
+            <button id="btn2" class="event-btn px-6 py-3 rounded-lg font-medium text-lg bg-white text-gray-700 border-2 border-gray-300" onclick="switchStage(2)">
+                阶段二：全面交火与滞胀博弈
+            </button>
+            <button id="btn3" class="event-btn px-6 py-3 rounded-lg font-medium text-lg bg-white text-gray-700 border-2 border-gray-300" onclick="switchStage(3)">
+                阶段三：结构性支撑
+            </button>
+        </div>
+
+        <!-- 标题区域 -->
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-gray-800 mb-3">地缘政治冲突对贵金属价格的影响机制研究</h1>
+            <p class="text-xl text-gray-600">2026年美伊冲突三阶段分析 · 时间窗口 [-10, +20]</p>
+        </div>
+
+        <!-- 关键指标卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+            <div class="metric-card bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+                <h3 class="text-gray-600 text-lg mb-2">国际金价</h3>
+                <p id="goldPrice" class="text-4xl font-bold positive">+6.6%</p>
+                <p class="text-gray-500 mt-2">CAR [0, +5]</p>
+            </div>
+            <div class="metric-card bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+                <h3 class="text-gray-600 text-lg mb-2">地缘政治风险指数</h3>
+                <p id="gprIndex" class="text-4xl font-bold positive">+153.8%</p>
+                <p class="text-gray-500 mt-2">GPR [0, +5]</p>
+            </div>
+            <div class="metric-card bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+                <h3 class="text-gray-600 text-lg mb-2">实际利率</h3>
+                <p id="realRate" class="text-4xl font-bold negative">+0.14%</p>
+                <p class="text-gray-500 mt-2">TIPS [0, +5]</p>
+            </div>
+        </div>
+
+        <!-- 图表区域 -->
+        <div class="bg-white rounded-xl p-8 shadow-lg border border-gray-100 mb-10">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="w-2 h-8 bg-blue-600 rounded mr-4"></span>
+                累计异常变化 (CAR) 动态轨迹
+            </h2>
+            <div class="relative">
+                <div id="annotation" class="absolute top-8 left-1/3 bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-2 rounded-lg shadow-lg z-10">
+                    冲突爆发后金价暴涨15%
+                </div>
+                <canvas id="mainChart" class="w-full"></canvas>
+            </div>
+        </div>
+
+        <!-- 理论分析区域 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white rounded-xl p-8 shadow-lg border border-gray-100">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span class="w-2 h-8 bg-blue-600 rounded mr-4"></span>
+                    宏观理论视角：三阶段传导机制
+                </h2>
+                <div id="macroTheory" class="space-y-4">
+                    <div class="p-4 bg-gradient-to-r from-blue-50 to-white rounded-lg border-l-4 border-blue-500">
+                        <h3 class="font-semibold text-gray-800 mb-2">阶段一：避险属性激活</h3>
+                        <p class="text-gray-600 text-sm">极端不确定性引发市场恐慌，黄金作为终极安全资产，避险需求爆发式增长，金价3个交易日内暴涨15%。</p>
+                    </div>
+                    <div class="p-4 bg-gradient-to-r from-purple-50 to-white rounded-lg border-l-4 border-purple-500">
+                        <h3 class="font-semibold text-gray-800 mb-2">阶段二：金融属性主导</h3>
+                        <p class="text-gray-600 text-sm">霍尔木兹海峡封锁推升通胀预期，实际利率上行压制金价，形成"滞胀-紧缩"周期博弈。</p>
+                    </div>
+                    <div class="p-4 bg-gradient-to-r from-amber-50 to-white rounded-lg border-l-4 border-amber-500">
+                        <h3 class="font-semibold text-gray-800 mb-2">阶段三：货币属性显现</h3>
+                        <p class="text-gray-600 text-sm">金融制裁加速去美元化，全球央行持续增持黄金，提供结构性底部支撑。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl p-8 shadow-lg border border-gray-100">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span class="w-2 h-8 bg-blue-600 rounded mr-4"></span>
+                    微观传导验证：相关性矩阵
+                </h2>
+                <div id="correlationMatrix" class="overflow-x-auto">
+                    <table class="w-full text-center">
+                        <thead>
+                            <tr>
+                                <th class="p-3 text-gray-600 font-medium"></th>
+                                <th class="p-3 text-gray-600 font-medium">国际金价</th>
+                                <th class="p-3 text-gray-600 font-medium">地缘风险</th>
+                                <th class="p-3 text-gray-600 font-medium">实际利率</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-t border-gray-100">
+                                <td class="p-3 text-gray-600 font-medium">国际金价</td>
+                                <td class="p-3 bg-gray-50 rounded-lg m-1">1.00</td>
+                                <td class="p-3 bg-green-100 text-green-700 rounded-lg m-1">0.87</td>
+                                <td class="p-3 bg-red-100 text-red-700 rounded-lg m-1">-0.79</td>
+                            </tr>
+                            <tr class="border-t border-gray-100">
+                                <td class="p-3 text-gray-600 font-medium">地缘风险</td>
+                                <td class="p-3 bg-green-100 text-green-700 rounded-lg m-1">0.87</td>
+                                <td class="p-3 bg-gray-50 rounded-lg m-1">1.00</td>
+                                <td class="p-3 bg-gray-100 text-gray-600 rounded-lg m-1">0.12</td>
+                            </tr>
+                            <tr class="border-t border-gray-100">
+                                <td class="p-3 text-gray-600 font-medium">实际利率</td>
+                                <td class="p-3 bg-red-100 text-red-700 rounded-lg m-1">-0.79</td>
+                                <td class="p-3 bg-gray-100 text-gray-600 rounded-lg m-1">0.12</td>
+                                <td class="p-3 bg-gray-50 rounded-lg m-1">1.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 阶段数据
+        const stageData = {
+            1: {
+                title: "冲突爆发与避险脉冲阶段",
+                period: "2026年2月28日 - 3月10日",
+                metrics: {
+                    gold: "+15.2%",
+                    gpr: "+153.8%",
+                    rate: "+0.01%"
+                },
+                goldPositive: true,
+                gprPositive: true,
+                ratePositive: false,
+                annotation: "冲突爆发后金价暴涨15%",
+                chartData: {
+                    labels: [-10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+                    gold: [0, 1.2, 0.8, 2.1, 1.5, 0, 8.5, 12.3, 15.2, 14.8, 13.5, 12.8, 13.1, 12.5, 11.8, 11.2],
+                    gpr: [0, 5, 8, 12, 20, 0, 120, 153.8, 145, 130, 115, 100, 95, 88, 80, 75],
+                    rate: [0, -0.02, -0.01, -0.03, -0.02, 0, 0.01, 0.02, 0.01, 0.00, -0.01, 0.01, 0.00, 0.01, 0.01, 0.00]
+                }
+            },
+            2: {
+                title: "全面交火与滞胀博弈阶段",
+                period: "2026年3月11日 - 4月7日",
+                metrics: {
+                    gold: "-13.5%",
+                    gpr: "+25.3%",
+                    rate: "+0.31%"
+                },
+                goldPositive: false,
+                gprPositive: true,
+                ratePositive: false,
+                annotation: "实际利率上行压制金价",
+                chartData: {
+                    labels: [-10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+                    gold: [15, 14.5, 13.8, 12.5, 11.8, 0, -2.5, -5.8, -8.2, -10.5, -12.1, -13.5, -12.8, -11.5, -10.8, -10.2],
+                    gpr: [75, 78, 82, 88, 92, 0, 15, 22, 25.3, 28, 26, 24, 22, 20, 18, 16],
+                    rate: [0.00, 0.02, 0.05, 0.08, 0.10, 0, 0.15, 0.20, 0.25, 0.28, 0.31, 0.30, 0.29, 0.28, 0.27, 0.26]
+                }
+            },
+            3: {
+                title: "结构性支撑阶段",
+                period: "2026年4月8日 - 5月27日",
+                metrics: {
+                    gold: "+2.8%",
+                    gpr: "-45.2%",
+                    rate: "+0.05%"
+                },
+                goldPositive: true,
+                gprPositive: false,
+                ratePositive: false,
+                annotation: "央行购金提供结构性支撑",
+                chartData: {
+                    labels: [-10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+                    gold: [-10, -9.5, -8.8, -7.5, -6.8, 0, 1.2, 1.8, 2.2, 2.5, 2.8, 2.6, 2.4, 2.5, 2.7, 2.8],
+                    gpr: [16, 14, 12, 10, 8, 0, -15, -25, -32, -38, -42, -45.2, -44, -43, -42, -40],
+                    rate: [0.26, 0.27, 0.28, 0.29, 0.30, 0, 0.28, 0.25, 0.22, 0.20, 0.18, 0.20, 0.22, 0.24, 0.25, 0.26]
+                }
+            }
+        };
+
+        let mainChart;
+
+        function initChart() {
+            const ctx = document.getElementById('mainChart').getContext('2d');
+            mainChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: stageData[1].chartData.labels,
+                    datasets: [
+                        {
+                            label: '国际金价 (%)',
+                            data: stageData[1].chartData.gold,
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: '地缘政治风险指数 (%)',
+                            data: stageData[1].chartData.gpr,
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            yAxisID: 'y1'
+                        },
+                        {
+                            label: '实际利率 (%)',
+                            data: stageData[1].chartData.rate,
+                            borderColor: '#ef4444',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            yAxisID: 'y'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20,
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: '距事件日 (交易日)',
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(0,0,0,0.05)'
+                            }
+                        },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'CAR (%)',
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(0,0,0,0.05)'
+                            }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: '利差 (bps)',
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            },
+                            grid: {
+                                drawOnChartArea: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function switchStage(stage) {
+            // 更新按钮样式
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`btn${i}`);
+                if (i === stage) {
+                    btn.className = 'event-btn px-6 py-3 rounded-lg font-medium text-lg bg-gray-800 text-white border-2 border-gray-800';
+                } else {
+                    btn.className = 'event-btn px-6 py-3 rounded-lg font-medium text-lg bg-white text-gray-700 border-2 border-gray-300';
+                }
+            }
+
+            const data = stageData[stage];
+
+            // 更新指标
+            document.getElementById('goldPrice').textContent = data.metrics.gold;
+            document.getElementById('gprIndex').textContent = data.metrics.gpr;
+            document.getElementById('realRate').textContent = data.metrics.rate;
+
+            document.getElementById('goldPrice').className = `text-4xl font-bold ${data.goldPositive ? 'positive' : 'negative'}`;
+            document.getElementById('gprIndex').className = `text-4xl font-bold ${data.gprPositive ? 'positive' : 'negative'}`;
+            document.getElementById('realRate').className = `text-4xl font-bold ${data.ratePositive ? 'positive' : 'negative'}`;
+
+            // 更新注释
+            document.getElementById('annotation').textContent = data.annotation;
+
+            // 更新图表
+            mainChart.data.labels = data.chartData.labels;
+            mainChart.data.datasets[0].data = data.chartData.gold;
+            mainChart.data.datasets[1].data = data.chartData.gpr;
+            mainChart.data.datasets[2].data = data.chartData.rate;
+            mainChart.update();
+        }
+
+        // 初始化图表
+        initChart();
+    </script>
+</body>
+</html>
